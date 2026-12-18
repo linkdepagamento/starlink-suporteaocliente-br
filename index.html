@@ -6,9 +6,7 @@
     <title>Starlink Brasil | Suporte ao Cliente, Conectividade e Serviços</title>
     <meta name="description" content="Central de Suporte Starlink Brasil. Resolva problemas de conexão ruim, solicite troca de titularidade, atualização cadastral e suporte técnico especializado.">
     <link rel="stylesheet" href="style.css">
-    <!-- Ícones FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Fontes Google -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -20,7 +18,6 @@
     <header class="navbar">
         <div class="container nav-container">
             <a href="#home" class="logo-container">
-                <!-- Logo em SVG fiel à imagem enviada + suporte a imagem local -->
                 <img src="logo.png" alt="Starlink Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('svg-logo').style.display='block';">
                 <svg id="svg-logo" viewBox="0 0 400 220" class="svg-logo" style="display:none;">
                     <path d="M 20 145 L 45 115 L 85 130 L 55 160 Z" fill="#ffffff"/>
@@ -39,8 +36,8 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="https://wa.me/5513981887178" target="_blank" class="btn btn-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> (13) 98188-7178
+                <a href="https://wa.me/5511962382738" target="_blank" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> (11) 96238-2738
                 </a>
                 <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
                     <i class="fa-solid fa-bars"></i>
@@ -62,8 +59,8 @@
                 <a href="#suporte" class="btn btn-primary">
                     <i class="fa-solid fa-wrench"></i> Abrir Suporte Agora
                 </a>
-                <a href="#servicos" class="btn btn-outline">
-                    <i class="fa-solid fa-layer-group"></i> Conhecer Serviços
+                <a href="https://wa.me/5511962382738?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico%20Starlink." target="_blank" class="btn btn-outline">
+                    <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
                 </a>
             </div>
 
@@ -159,10 +156,18 @@
                     <button class="card-btn">Falar com Especialista <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
             </div>
+
+            <!-- NOVO: Botão Central de WhatsApp após os cards -->
+            <div class="center-whatsapp-cta">
+                <p>Prefere falar direto com um atendente humano?</p>
+                <a href="https://wa.me/5511962382738?text=Ol%C3%A1!%20Gostaria%20de%20atendimento%20sobre%20os%20servi%C3%A7os%20Starlink." target="_blank" class="btn btn-whatsapp-lg">
+                    <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp (11) 96238-2738
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Seção de Suporte Interativo (Simulador de Atendimento) -->
+    <!-- Seção de Suporte Interativo -->
     <section id="suporte" class="section">
         <div class="container">
             <div class="section-header">
@@ -188,7 +193,7 @@
                         <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
                         <div>
                             <h4>WhatsApp Direto</h4>
-                            <p>(13) 98188-7178</p>
+                            <p>(11) 96238-2738</p>
                         </div>
                     </div>
 
@@ -198,6 +203,13 @@
                             <h4>E-mail Jurídico / Fiscal</h4>
                             <p>starlinklegaltax@spacex.com</p>
                         </div>
+                    </div>
+
+                    <!-- NOVO: Botão adicional na área de informações -->
+                    <div class="info-whatsapp-cta">
+                        <a href="https://wa.me/5511962382738?text=Ol%C3%A1!%20Estou%20na%20p%C3%A1gina%20de%20suporte%20e%20gostaria%20de%20ajuda%20r%C3%A1pida." target="_blank" class="btn btn-whatsapp btn-block">
+                            <i class="fa-brands fa-whatsapp"></i> Atendimento Imediato
+                        </a>
                     </div>
                 </div>
 
@@ -232,7 +244,7 @@
 
                         <div class="form-group">
                             <label for="mensagem">Descreva o problema ou solicitação:</label>
-                            <textarea id="mensagem" rows="4" placeholder="Detalhe o que está acontecendo (ex: sinal caindo à noite, desejo passar a antena para outra pessoa...)" required></textarea>
+                            <textarea id="mensagem" rows="4" placeholder="Detalhe o que está acontecendo..." required></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">
@@ -254,7 +266,6 @@
             </div>
 
             <div class="empresa-grid">
-                <!-- Coluna 1: Dados Principais -->
                 <div class="empresa-card">
                     <h3><i class="fa-solid fa-file-contract"></i> Dados Cadastrais</h3>
                     <ul class="dados-lista">
@@ -267,7 +278,6 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 2: Inscrições Estaduais -->
                 <div class="empresa-card">
                     <h3><i class="fa-solid fa-landmark"></i> Inscrições Estaduais</h3>
                     <ul class="dados-lista">
@@ -281,12 +291,11 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 3: Contatos e Localização -->
                 <div class="empresa-card">
                     <h3><i class="fa-solid fa-location-dot"></i> Contatos e Sede</h3>
                     <ul class="dados-lista">
                         <li><strong>E-mail:</strong> <a href="mailto:starlinklegaltax@spacex.com">starlinklegaltax@spacex.com</a></li>
-                        <li><strong>Telefone / WhatsApp:</strong> <a href="https://wa.me/5513981887178" target="_blank">(13) 98188-7178</a></li>
+                        <li><strong>Telefone / WhatsApp:</strong> <a href="https://wa.me/5511962382738" target="_blank">(11) 96238-2738</a></li>
                         <li><strong>Logradouro:</strong> Rua Libero Badaro, 293</li>
                         <li><strong>Complemento:</strong> Andar 21 Conj 21-B Sala 01</li>
                         <li><strong>Bairro:</strong> Centro</li>
@@ -298,7 +307,7 @@
         </div>
     </section>
 
-    <!-- Área de Políticas de Privacidade (Otimizada para Google Ads) -->
+    <!-- Área de Políticas de Privacidade -->
     <section id="privacidade" class="section">
         <div class="container">
             <div class="section-header">
@@ -372,7 +381,7 @@
                     <p>Para exercer seus direitos previstos na LGPD ou esclarecer dúvidas sobre esta Política de Privacidade, entre em contato com nossa equipe responsável:</p>
                     <ul>
                         <li><strong>E-mail Corporativo / Legal:</strong> <a href="mailto:starlinklegaltax@spacex.com">starlinklegaltax@spacex.com</a></li>
-                        <li><strong>WhatsApp de Atendimento:</strong> <a href="https://wa.me/5513981887178" target="_blank">(13) 98188-7178</a></li>
+                        <li><strong>WhatsApp de Atendimento:</strong> <a href="https://wa.me/5511962382738" target="_blank">(11) 96238-2738</a></li>
                         <li><strong>Endereço:</strong> Rua Libero Badaro, 293, Andar 21 Conj 21-B Sala 01, Centro, São Paulo - SP, CEP 01009-907.</li>
                     </ul>
                 </div>
@@ -400,7 +409,7 @@
             <div class="footer-col">
                 <h4>Atendimento</h4>
                 <ul>
-                    <li><i class="fa-brands fa-whatsapp"></i> (13) 98188-7178</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> (11) 96238-2738</li>
                     <li><i class="fa-solid fa-envelope"></i> starlinklegaltax@spacex.com</li>
                     <li><i class="fa-solid fa-location-dot"></i> Rua Libero Badaro, 293 - São Paulo/SP</li>
                 </ul>
@@ -412,6 +421,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- NOVO: Botão Flutuante de WhatsApp (Canto Inferior Direito) -->
+    <a href="https://wa.me/5511962382738?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20de%20suporte." target="_blank" class="whatsapp-floating" aria-label="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="floating-tooltip">Fale Conosco: (11) 96238-2738</span>
+    </a>
 
     <script src="script.js"></script>
 </body>
