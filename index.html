@@ -1,804 +1,418 @@
-/* Reset e Variáveis Globais */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg-pure: #000000;
-    --bg-dark: #0a0a0a;
-    --bg-card: rgba(18, 18, 18, 0.85);
-    --white: #ffffff;
-    --gray-light: #e0e0e0;
-    --gray-muted: #a0a0a0;
-    --border-color: rgba(255, 255, 255, 0.2);
-    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-html {
-    scroll-behavior: smooth;
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-pure);
-    color: var(--white);
-}
-
-body {
-    overflow-x: hidden;
-    position: relative;
-    line-height: 1.6;
-}
-
-/* Canvas de Fundo Espacial */
-#space-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(circle at 50% 20%, #111111 0%, #000000 80%);
-}
-
-.container {
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* Navbar */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color);
-    transition: var(--transition);
-}
-
-.nav-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 80px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-}
-
-.logo-img, .svg-logo {
-    height: 55px;
-    width: auto;
-    object-fit: contain;
-    transition: var(--transition);
-}
-
-.logo-container:hover .logo-img,
-.logo-container:hover .svg-logo {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-}
-
-.nav-links {
-    display: flex;
-    gap: 28px;
-}
-
-.nav-links a {
-    color: var(--gray-light);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: var(--transition);
-    padding: 8px 0;
-    position: relative;
-}
-
-.nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--white);
-    transition: var(--transition);
-}
-
-.nav-links a:hover {
-    color: var(--white);
-}
-
-.nav-links a:hover::after {
-    width: 100%;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-/* Botões */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    cursor: pointer;
-    transition: var(--transition);
-    border: 2px solid transparent;
-}
-
-.btn-whatsapp {
-    background: var(--white);
-    color: var(--bg-pure);
-    border-color: var(--white);
-}
-
-.btn-whatsapp:hover {
-    background: transparent;
-    color: var(--white);
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: var(--white);
-    color: var(--bg-pure);
-}
-
-.btn-primary:hover {
-    background: #dcdcdc;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
-}
-
-.btn-outline {
-    background: transparent;
-    color: var(--white);
-    border-color: var(--white);
-}
-
-.btn-outline:hover {
-    background: var(--white);
-    color: var(--bg-pure);
-    transform: translateY(-3px);
-}
-
-.btn-block {
-    width: 100%;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--white);
-    font-size: 1.6rem;
-    cursor: pointer;
-}
-
-/* Hero Section */
-.hero {
-    padding-top: 160px;
-    padding-bottom: 100px;
-    text-align: center;
-    position: relative;
-}
-
-.hero-content {
-    max-width: 950px;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 18px;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid var(--border-color);
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 24px;
-    animation: pulseBorder 3s infinite;
-}
-
-.hero h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 1.15;
-    margin-bottom: 24px;
-    letter-spacing: 1px;
-}
-
-.hero h1 .highlight {
-    display: block;
-    background: linear-gradient(90deg, #ffffff 0%, #888888 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero p {
-    font-size: 1.2rem;
-    color: var(--gray-light);
-    max-width: 750px;
-    margin: 0 auto 40px;
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-bottom: 60px;
-    flex-wrap: wrap;
-}
-
-.hero-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
-}
-
-.stat-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 25px 20px;
-    backdrop-filter: blur(8px);
-    transition: var(--transition);
-}
-
-.stat-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--white);
-    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
-}
-
-.stat-card i {
-    font-size: 2rem;
-    margin-bottom: 12px;
-}
-
-.stat-card h3 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-}
-
-.stat-card p {
-    font-size: 0.9rem;
-    color: var(--gray-muted);
-    margin: 0;
-}
-
-/* Seções Gerais */
-.section {
-    padding: 100px 0;
-    position: relative;
-}
-
-.bg-darker {
-    background: rgba(0, 0, 0, 0.65);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    backdrop-filter: blur(5px);
-}
-
-.section-header {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 60px;
-}
-
-.subtitle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--gray-muted);
-    margin-bottom: 12px;
-}
-
-.section-header h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    margin-bottom: 16px;
-}
-
-.section-header p {
-    color: var(--gray-light);
-    font-size: 1.05rem;
-}
-
-/* Grid de Serviços */
-.grid-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-}
-
-.card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 35px 30px;
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-}
-
-.interactive-card {
-    cursor: pointer;
-}
-
-.interactive-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-    transition: 0.5s;
-}
-
-.interactive-card:hover::before {
-    left: 100%;
-}
-
-.interactive-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--white);
-    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.12);
-}
-
-.card-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    margin-bottom: 24px;
-    position: relative;
-}
-
-.signal-warning {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background: var(--white);
-    color: var(--bg-pure);
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 14px;
-}
-
-.card p {
-    color: var(--gray-light);
-    font-size: 0.95rem;
-    margin-bottom: 20px;
-}
-
-.card-list {
-    list-style: none;
-    margin-bottom: 28px;
-    flex-grow: 1;
-}
-
-.card-list li {
-    font-size: 0.9rem;
-    color: var(--gray-muted);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.card-list li i {
-    color: var(--white);
-    font-size: 0.85rem;
-}
-
-.card-btn {
-    background: transparent;
-    color: var(--white);
-    border: 1px solid var(--border-color);
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: var(--transition);
-    width: 100%;
-}
-
-.interactive-card:hover .card-btn {
-    background: var(--white);
-    color: var(--bg-pure);
-    border-color: var(--white);
-}
-
-/* Seção de Suporte */
-.suporte-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.suporte-info {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 35px;
-}
-
-.suporte-info h3 {
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.suporte-info > p {
-    color: var(--gray-light);
-    margin-bottom: 30px;
-}
-
-.info-item {
-    display: flex;
-    gap: 18px;
-    margin-bottom: 24px;
-    align-items: flex-start;
-}
-
-.info-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-}
-
-.info-item h4 {
-    font-size: 1rem;
-    margin-bottom: 4px;
-}
-
-.info-item p {
-    color: var(--gray-muted);
-    font-size: 0.9rem;
-}
-
-.suporte-form-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 35px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-}
-
-.suporte-form-box h3 {
-    font-size: 1.4rem;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: var(--gray-light);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px 16px;
-    background: rgba(0, 0, 0, 0.7);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--white);
-    font-family: inherit;
-    font-size: 0.95rem;
-    transition: var(--transition);
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--white);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
-}
-
-.form-group select option {
-    background: #111;
-    color: #fff;
-}
-
-/* Seção Empresa */
-.empresa-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-.empresa-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 30px;
-}
-
-.empresa-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.dados-lista {
-    list-style: none;
-}
-
-.dados-lista li {
-    margin-bottom: 14px;
-    font-size: 0.95rem;
-    color: var(--gray-light);
-    line-height: 1.5;
-}
-
-.dados-lista strong {
-    color: var(--white);
-}
-
-.dados-lista a {
-    color: var(--white);
-    text-decoration: underline;
-}
-
-/* Política de Privacidade */
-.privacidade-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 40px;
-}
-
-.privacidade-nav {
-    background: rgba(0,0,0,0.5);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    height: fit-content;
-    position: sticky;
-    top: 100px;
-}
-
-.privacidade-nav strong {
-    display: block;
-    margin-bottom: 15px;
-    font-size: 0.95rem;
-}
-
-.privacidade-nav ul {
-    list-style: none;
-}
-
-.privacidade-nav li {
-    margin-bottom: 10px;
-}
-
-.privacidade-nav a {
-    color: var(--gray-muted);
-    text-decoration: none;
-    font-size: 0.88rem;
-    transition: var(--transition);
-}
-
-.privacidade-nav a:hover {
-    color: var(--white);
-    padding-left: 5px;
-}
-
-.privacidade-texto h3 {
-    font-size: 1.25rem;
-    margin-top: 30px;
-    margin-bottom: 12px;
-    color: var(--white);
-}
-
-.privacidade-texto h3:first-child {
-    margin-top: 0;
-}
-
-.privacidade-texto p {
-    color: var(--gray-light);
-    font-size: 0.95rem;
-    margin-bottom: 16px;
-    text-align: justify;
-}
-
-.privacidade-texto ul {
-    margin-left: 20px;
-    margin-bottom: 20px;
-    color: var(--gray-light);
-}
-
-.privacidade-texto li {
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-}
-
-.privacidade-texto a {
-    color: var(--white);
-}
-
-/* Rodapé */
-footer {
-    background: #000000;
-    border-top: 1px solid var(--border-color);
-    padding-top: 60px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1.2fr;
-    gap: 40px;
-    padding-bottom: 50px;
-}
-
-.footer-col h4 {
-    font-size: 1.1rem;
-    margin-bottom: 18px;
-    color: var(--white);
-}
-
-.footer-col p {
-    color: var(--gray-muted);
-    font-size: 0.9rem;
-    margin-bottom: 12px;
-}
-
-.cnpj-footer {
-    font-weight: 700;
-    color: var(--white);
-    margin-top: 15px;
-}
-
-.footer-col ul {
-    list-style: none;
-}
-
-.footer-col ul li {
-    margin-bottom: 12px;
-    color: var(--gray-muted);
-    font-size: 0.9rem;
-}
-
-.footer-col ul li a {
-    color: var(--gray-muted);
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.footer-col ul li a:hover {
-    color: var(--white);
-}
-
-.footer-bottom {
-    border-top: 1px solid var(--border-color);
-    padding: 22px 0;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--gray-muted);
-}
-
-/* Animações */
-@keyframes pulseBorder {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3); }
-    50% { box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.15); }
-}
-
-/* Responsividade */
-@media (max-width: 992px) {
-    .suporte-wrapper,
-    .privacidade-box,
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-    .privacidade-nav {
-        position: static;
-    }
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        width: 100%;
-        background: #000;
-        flex-direction: column;
-        padding: 20px;
-        border-bottom: 1px solid var(--border-color);
-        gap: 15px;
-    }
-    .nav-links.active {
-        display: flex;
-    }
-    .menu-toggle {
-        display: block;
-    }
-    .btn-whatsapp {
-        display: none;
-    }
-}
-
-@media (max-width: 576px) {
-    .hero {
-        padding-top: 130px;
-    }
-    .section {
-        padding: 70px 0;
-    }
-    .privacidade-box {
-        padding: 25px 20px;
-    }
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlink Brasil | Suporte ao Cliente, Conectividade e Serviços</title>
+    <meta name="description" content="Central de Suporte Starlink Brasil. Resolva problemas de conexão ruim, solicite troca de titularidade, atualização cadastral e suporte técnico especializado.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fontes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fundo Animado Espacial (Canvas) -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo-container">
+                <!-- Logo em SVG fiel à imagem enviada + suporte a imagem local -->
+                <img src="logo.png" alt="Starlink Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('svg-logo').style.display='block';">
+                <svg id="svg-logo" viewBox="0 0 400 220" class="svg-logo" style="display:none;">
+                    <path d="M 20 145 L 45 115 L 85 130 L 55 160 Z" fill="#ffffff"/>
+                    <path d="M 15 190 L 60 140 C 160 100, 280 60, 385 40 C 290 75, 180 125, 85 210 L 30 210 Z" fill="#ffffff"/>
+                    <path d="M 120 165 L 150 145 L 215 195 L 175 200 Z" fill="#ffffff"/>
+                    <text x="18" y="215" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="26" letter-spacing="5">STARLINK</text>
+                </svg>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="#servicos"><i class="fa-solid fa-satellite-dish"></i> Serviços</a>
+                <a href="#suporte"><i class="fa-solid fa-headset"></i> Suporte Técnico</a>
+                <a href="#empresa"><i class="fa-solid fa-building-columns"></i> Dados & CNPJ</a>
+                <a href="#privacidade"><i class="fa-solid fa-shield-halved"></i> Privacidade</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://wa.me/5513981887178" target="_blank" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> (13) 98188-7178
+                </a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="badge">
+                <i class="fa-solid fa-satellite"></i> Conectividade Orbital de Alta Performance
+            </div>
+            <h1>Suporte Especializado <span class="highlight">Starlink Brasil</span></h1>
+            <p>Atendimento ágil e completo para sua internet via satélite. Resolva lentidão, oscilação de sinal, troca de titularidade e atualização cadastral em um só lugar.</p>
+            
+            <div class="hero-buttons">
+                <a href="#suporte" class="btn btn-primary">
+                    <i class="fa-solid fa-wrench"></i> Abrir Suporte Agora
+                </a>
+                <a href="#servicos" class="btn btn-outline">
+                    <i class="fa-solid fa-layer-group"></i> Conhecer Serviços
+                </a>
+            </div>
+
+            <!-- Indicadores Rápidos -->
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fa-solid fa-globe"></i>
+                    <h3>100%</h3>
+                    <p>Cobertura Nacional</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Baixa Latência</h3>
+                    <p>Conexão Estável</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h3>Suporte Seguro</h3>
+                    <p>Dados Protegidos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Serviços Principais -->
+    <section id="servicos" class="section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle"><i class="fa-solid fa-satellite-dish"></i> NOSSAS SOLUÇÕES</span>
+                <h2>Como Podemos Ajudar Você Hoje?</h2>
+                <p>Clique em um dos serviços abaixo para iniciar o atendimento ou tirar dúvidas específicas sobre sua conta e equipamento.</p>
+            </div>
+
+            <div class="grid-cards">
+                <!-- Card 1: Conexão Ruim -->
+                <div class="card interactive-card" onclick="selecionarServico('conexao')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-wifi"></i>
+                        <span class="signal-warning"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                    </div>
+                    <h3>Conexão Ruim ou Oscilando</h3>
+                    <p>Diagnóstico de sinal, verificações de obstrução, roteador travando, quedas constantes de internet ou velocidade abaixo do contratado.</p>
+                    <ul class="card-list">
+                        <li><i class="fa-solid fa-check"></i> Teste de latência e perda de pacotes</li>
+                        <li><i class="fa-solid fa-check"></i> Verificação de obstruções no céu</li>
+                        <li><i class="fa-solid fa-check"></i> Reset e reconfiguração de roteador</li>
+                    </ul>
+                    <button class="card-btn">Solicitar Diagnóstico <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Card 2: Troca de Titularidade -->
+                <div class="card interactive-card" onclick="selecionarServico('titularidade')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h3>Troca de Titularidade</h3>
+                    <p>Transferência de propriedade da antena e da conta Starlink para outra pessoa física ou jurídica de forma rápida, segura e documentada.</p>
+                    <ul class="card-list">
+                        <li><i class="fa-solid fa-check"></i> Transferência de equipamento e plano</li>
+                        <li><i class="fa-solid fa-check"></i> Validação de documentos (CPF/CNPJ)</li>
+                        <li><i class="fa-solid fa-check"></i> Atualização de histórico de faturas</li>
+                    </ul>
+                    <button class="card-btn">Iniciar Transferência <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Card 3: Cadastro e Conta -->
+                <div class="card interactive-card" onclick="selecionarServico('cadastro')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <h3>Cadastro e Dados Cadastrais</h3>
+                    <p>Atualização de endereço de instalação, e-mail, telefone, CPF/CNPJ, emissão de segunda via e regularização de cadastro.</p>
+                    <ul class="card-list">
+                        <li><i class="fa-solid fa-check"></i> Alteração de endereço e contato</li>
+                        <li><i class="fa-solid fa-check"></i> Correção de CPF/CNPJ na base</li>
+                        <li><i class="fa-solid fa-check"></i> Suporte com acesso à conta</li>
+                    </ul>
+                    <button class="card-btn">Atualizar Cadastro <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Card 4: Suporte Técnico Geral -->
+                <div class="card interactive-card" onclick="selecionarServico('suporte')">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Suporte ao Cliente 24/7</h3>
+                    <p>Auxílio completo na instalação, posicionamento da antena, configuração do app Starlink, cabos danificados e diagnóstico geral.</p>
+                    <ul class="card-list">
+                        <li><i class="fa-solid fa-check"></i> Orientação de instalação física</li>
+                        <li><i class="fa-solid fa-check"></i> Verificação de firmware e aplicativo</li>
+                        <li><i class="fa-solid fa-check"></i> Abertura de protocolos técnicos</li>
+                    </ul>
+                    <button class="card-btn">Falar com Especialista <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Suporte Interativo (Simulador de Atendimento) -->
+    <section id="suporte" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle"><i class="fa-solid fa-headset"></i> CENTRAL DE ATENDIMENTO</span>
+                <h2>Área do Cliente - Suporte Rápido</h2>
+                <p>Selecione o tipo de problema abaixo e preencha os dados para direcionamento imediato ao nosso WhatsApp oficial.</p>
+            </div>
+
+            <div class="suporte-wrapper">
+                <div class="suporte-info">
+                    <h3><i class="fa-solid fa-circle-info"></i> Como funciona o atendimento?</h3>
+                    <p>Nosso time técnico atua no diagnóstico de problemas de conectividade, atualização de titularidade e manutenção cadastral.</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sábado: 08h às 20h | Plantão técnico emergencial</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <h4>WhatsApp Direto</h4>
+                            <p>(13) 98188-7178</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>E-mail Jurídico / Fiscal</h4>
+                            <p>starlinklegaltax@spacex.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="suporte-form-box">
+                    <h3><i class="fa-solid fa-paper-plane"></i> Solicitar Atendimento</h3>
+                    <form id="form-suporte" onsubmit="enviarWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Solicitação:</label>
+                            <select id="tipo" required>
+                                <option value="Conexão Ruim / Queda de Sinal">Conexão Ruim / Queda de Sinal</option>
+                                <option value="Troca de Titularidade">Troca de Titularidade</option>
+                                <option value="Atualização Cadastral">Atualização Cadastral (CPF/CNPJ/Endereço)</option>
+                                <option value="Dúvida sobre Equipamento / Instalação">Dúvida sobre Equipamento / Instalação</option>
+                                <option value="Outro Suporte">Outro Suporte</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nome">Nome Completo ou Razão Social:</label>
+                            <input type="text" id="nome" placeholder="Digite seu nome ou empresa" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="documento">CPF ou CNPJ:</label>
+                            <input type="text" id="documento" placeholder="000.000.000-00 ou 00.000.000/0001-00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endereco">Endereço de Instalação (Cidade/UF):</label>
+                            <input type="text" id="endereco" placeholder="Ex: São Paulo - SP" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Descreva o problema ou solicitação:</label>
+                            <textarea id="mensagem" rows="4" placeholder="Detalhe o que está acontecendo (ex: sinal caindo à noite, desejo passar a antena para outra pessoa...)" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-brands fa-whatsapp"></i> Enviar para o Suporte via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Informações da Empresa / Dados Oficiais -->
+    <section id="empresa" class="section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle"><i class="fa-solid fa-building-columns"></i> TRANSPARÊNCIA E DADOS OFICIAIS</span>
+                <h2>Informações de Registro da Empresa</h2>
+                <p>Consulte abaixo os dados cadastrais, inscrições estaduais e localização da Starlink Brazil Servicos de Internet Ltda.</p>
+            </div>
+
+            <div class="empresa-grid">
+                <!-- Coluna 1: Dados Principais -->
+                <div class="empresa-card">
+                    <h3><i class="fa-solid fa-file-contract"></i> Dados Cadastrais</h3>
+                    <ul class="dados-lista">
+                        <li><strong>Razão Social:</strong> Starlink Brazil Servicos de Internet Ltda.</li>
+                        <li><strong>CNPJ:</strong> 40.154.884/0001-53</li>
+                        <li><strong>Data da Abertura:</strong> 18/12/2020 (há 6 anos)</li>
+                        <li><strong>Porte:</strong> Sem Enquadramento</li>
+                        <li><strong>Natureza Jurídica:</strong> Sociedade Empresária Limitada</li>
+                        <li><strong>Atividade Principal:</strong> 61.30-2-00 - Telecomunicações por satélite</li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 2: Inscrições Estaduais -->
+                <div class="empresa-card">
+                    <h3><i class="fa-solid fa-landmark"></i> Inscrições Estaduais</h3>
+                    <ul class="dados-lista">
+                        <li><strong>SP:</strong> 130.287.771.116</li>
+                        <li><strong>MG:</strong> 004232837.00-12</li>
+                        <li><strong>PB:</strong> 16.903.340-6</li>
+                        <li><strong>PE:</strong> 1041058-95</li>
+                        <li><strong>PR:</strong> 09910172-59</li>
+                        <li><strong>RS:</strong> 096/4006103</li>
+                        <li><strong>RS:</strong> 096/3899880</li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contatos e Localização -->
+                <div class="empresa-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Contatos e Sede</h3>
+                    <ul class="dados-lista">
+                        <li><strong>E-mail:</strong> <a href="mailto:starlinklegaltax@spacex.com">starlinklegaltax@spacex.com</a></li>
+                        <li><strong>Telefone / WhatsApp:</strong> <a href="https://wa.me/5513981887178" target="_blank">(13) 98188-7178</a></li>
+                        <li><strong>Logradouro:</strong> Rua Libero Badaro, 293</li>
+                        <li><strong>Complemento:</strong> Andar 21 Conj 21-B Sala 01</li>
+                        <li><strong>Bairro:</strong> Centro</li>
+                        <li><strong>CEP:</strong> 01009-907</li>
+                        <li><strong>Município/Estado:</strong> São Paulo - SP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Área de Políticas de Privacidade (Otimizada para Google Ads) -->
+    <section id="privacidade" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle"><i class="fa-solid fa-shield-halved"></i> SEGURANÇA E CONFORMIDADE</span>
+                <h2>Política de Privacidade e Termos de Uso</h2>
+                <p>Última atualização: Dezembro de 2025 • Conformidade com a LGPD (Lei nº 13.709/2018) e Diretrizes do Google Ads.</p>
+            </div>
+
+            <div class="privacidade-box">
+                <div class="privacidade-nav">
+                    <strong>Tópicos desta Política:</strong>
+                    <ul>
+                        <li><a href="#p1">1. Introdução e Controlador de Dados</a></li>
+                        <li><a href="#p2">2. Dados Pessoais Coletados</a></li>
+                        <li><a href="#p3">3. Finalidade do Tratamento</a></li>
+                        <li><a href="#p4">4. Suporte Técnico e Troca de Titularidade</a></li>
+                        <li><a href="#p5">5. Compartilhamento e Cookies (Google Ads)</a></li>
+                        <li><a href="#p6">6. Direitos do Titular (LGPD)</a></li>
+                        <li><a href="#p7">7. Segurança e Retenção de Dados</a></li>
+                        <li><a href="#p8">8. Canais de Contato e Encarregado (DPO)</a></li>
+                    </ul>
+                </div>
+
+                <div class="privacidade-texto">
+                    <h3 id="p1">1. Introdução e Controlador de Dados</h3>
+                    <p>A presente Política de Privacidade descreve como a <strong>Starlink Brazil Servicos de Internet Ltda.</strong>, inscrita no CNPJ sob o nº <strong>40.154.884/0001-53</strong>, com sede na Rua Libero Badaro, 293, Andar 21 Conj 21-B Sala 01, Centro, São Paulo/SP, CEP 01009-907, coleta, utiliza, armazena e protege as informações dos usuários que utilizam nossos canais de suporte ao cliente, atendimento técnico, solicitação de troca de titularidade e atualização cadastral.</p>
+                    <p>Ao navegar em nosso site ou entrar em contato por meio de nossos canais de atendimento (como WhatsApp e formulário eletrônico), você declara estar ciente e concordar com as práticas descritas neste documento, em estrita conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018) e com as políticas de transparência exigidas para campanhas publicitárias (Google Ads).</p>
+
+                    <h3 id="p2">2. Dados Pessoais Coletados</h3>
+                    <p>Para a prestação adequada do suporte técnico e administrativo, podemos coletar as seguintes categorias de dados:</p>
+                    <ul>
+                        <li><strong>Dados de Identificação:</strong> Nome completo, Razão Social, CPF ou CNPJ, número de documentos de identificação e data de nascimento (quando necessário para validação de titularidade).</li>
+                        <li><strong>Dados de Contato:</strong> Número de telefone/WhatsApp, endereço de e-mail e endereço físico completo de instalação da antena.</li>
+                        <li><strong>Dados Técnicos de Conexão:</strong> Informações sobre o terminal/roteador Starlink, intensidade de sinal, histórico de quedas de conexão, latência e diagnósticos de obstrução.</li>
+                        <li><strong>Dados de Navegação:</strong> Endereço IP, tipo de navegador, páginas visitadas e cookies de medição de audiência e publicidade.</li>
+                    </ul>
+
+                    <h3 id="p3">3. Finalidade do Tratamento das Informações</h3>
+                    <p>Os dados coletados são utilizados exclusivamente para finalidades legítimas e específicas:</p>
+                    <ul>
+                        <li>Prestar suporte técnico especializado em casos de conexão ruim, lentidão ou instabilidade;</li>
+                        <li>Processar e validar solicitações de troca de titularidade de equipamentos e planos;</li>
+                        <li>Realizar atualização cadastral, emissão de documentos fiscais e regularização de contas;</li>
+                        <li>Cumprir obrigações legais, regulatórias e contratuais decorrentes da prestação de serviços de telecomunicações por satélite;</li>
+                        <li>Melhorar a experiência do usuário em nosso site e mensurar a eficácia de nossas campanhas institucionais.</li>
+                    </ul>
+
+                    <h3 id="p4">4. Suporte Técnico, Conexão Ruim e Troca de Titularidade</h3>
+                    <p>Nos casos de solicitação de diagnóstico para <strong>conexão ruim</strong>, nossos técnicos poderão requisitar informações técnicas detalhadas do aplicativo Starlink e do ambiente de instalação. Todos os dados de rede são analisados de forma restrita à resolução do problema apresentado.</p>
+                    <p>Para a <strong>troca de titularidade</strong> ou <strong>alteração cadastral</strong>, será necessária a apresentação de documentos válidos do titular atual e do novo titular (CPF/CNPJ e comprovante de endereço). A transferência só será efetuada após dupla validação de identidade, prevenindo fraudes e garantindo a segurança jurídica da operação.</p>
+
+                    <h3 id="p5">5. Compartilhamento de Dados e Cookies (Google Ads)</h3>
+                    <p>Não vendemos, alugamos ou comercializamos dados pessoais a terceiros. O compartilhamento ocorre apenas com parceiros estritamente necessários à operação técnica e jurídica, ou mediante ordem judicial.</p>
+                    <p>Utilizamos cookies e tecnologias semelhantes, incluindo tags do <strong>Google Ads</strong> e Google Analytics, para compreender como os visitantes interagem com o site e exibir anúncios relevantes. Os cookies podem coletar dados anonimizados de navegação. O usuário pode desativar os cookies nas configurações do seu navegador a qualquer momento, sem prejuízo do acesso às informações institucionais.</p>
+
+                    <h3 id="p6">6. Direitos do Titular dos Dados (LGPD)</h3>
+                    <p>Nos termos do artigo 18 da LGPD, o titular dos dados tem direito a:</p>
+                    <ul>
+                        <li>Confirmar a existência de tratamento de seus dados;</li>
+                        <li>Acessar os dados mantidos em nosso cadastro;</li>
+                        <li>Corrigir dados incompletos, inexatos ou desatualizados;</li>
+                        <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+                        <li>Revogar o consentimento para comunicações de marketing;</li>
+                        <li>Obter informações sobre as entidades com as quais compartilhamos dados.</li>
+                    </ul>
+
+                    <h3 id="p7">7. Segurança e Retenção de Dados</h3>
+                    <p>Adotamos medidas técnicas e administrativas robustas, como criptografia de ponta a ponta nos canais de comunicação, controle de acesso restrito e auditoria de registros, para proteger os dados contra acessos não autorizados, destruição, perda ou alteração. Os dados são retidos apenas pelo tempo necessário ao cumprimento das finalidades descritas ou para atender obrigações legais de guarda de registros de telecomunicações.</p>
+
+                    <h3 id="p8">8. Canais de Contato e Encarregado de Proteção de Dados</h3>
+                    <p>Para exercer seus direitos previstos na LGPD ou esclarecer dúvidas sobre esta Política de Privacidade, entre em contato com nossa equipe responsável:</p>
+                    <ul>
+                        <li><strong>E-mail Corporativo / Legal:</strong> <a href="mailto:starlinklegaltax@spacex.com">starlinklegaltax@spacex.com</a></li>
+                        <li><strong>WhatsApp de Atendimento:</strong> <a href="https://wa.me/5513981887178" target="_blank">(13) 98188-7178</a></li>
+                        <li><strong>Endereço:</strong> Rua Libero Badaro, 293, Andar 21 Conj 21-B Sala 01, Centro, São Paulo - SP, CEP 01009-907.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>Starlink Brazil Serviços</h4>
+                <p>Suporte ao cliente especializado para conectividade via satélite, diagnóstico de conexão ruim, troca de titularidade e atualização cadastral.</p>
+                <p class="cnpj-footer">CNPJ: 40.154.884/0001-53</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Nossos Serviços</a></li>
+                    <li><a href="#suporte">Suporte ao Cliente</a></li>
+                    <li><a href="#privacidade">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><i class="fa-brands fa-whatsapp"></i> (13) 98188-7178</li>
+                    <li><i class="fa-solid fa-envelope"></i> starlinklegaltax@spacex.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Rua Libero Badaro, 293 - São Paulo/SP</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Starlink Brazil Servicos de Internet Ltda. Todos os direitos reservados. Site informativo e central de suporte ao cliente.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
